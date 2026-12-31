@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+# Runs a Copilot CLI in a detached tmux session so it can be steered from
+# GitHub Mobile or github.com/copilot/agents while you are away.
+set -euo pipefail
+
+SESSION=copilot-remote
+SETTINGS="$HOME/.copilot/settings.json"
+NAME="$(basename "$0")"
+
+usage() {
+  cat <<EOF
+Usage: $NAME [attach|status|stop]
+
+  (no args)  Start the remote Copilot host and keep the machine awake while it runs
+  attach     Open the running session (detach with Ctrl+b d)
+  status     Show whether the host is running and reachable
+  stop       Stop the host and let the machine sleep again
+EOF
+}
+
+is_running() { tmux has-session -t "$SESSION" 2>/dev/null; }
+
+pane_contains() { tmux capture-pane -p -t "$SESSION" -S - | grep -q -E "$1"; }
+
+enable_remote_settings() {
+  [ -f "$SETTINGS" ] || echo '{}' >"$SETTINGS"
+  local updated
+  updated="$(jq '.ahpEnvironment.acceptRemoteConnections = true
+    | .ahpEnvironment.publishNewSessionsByDefault = true' "$SETTINGS")"
+  printf '%s\n' "$updated" >"$SETTINGS"
+}
+
+report_status() {
+  if ! is_running; then
+    echo "Not running. Start it with: $NAME"
+    return 1
+  fi
+  if pane_contains 'another host is running'; then
+    echo "Running, but another Copilot CLI already owns remote access. Close it, then run: $NAME stop && $NAME"
+    return 1
+  fi
+  if pane_contains 'Remote access enabled'; then
+    echo "Running and reachable: GitHub Mobile > Copilot > Agent sessions"
+  else
+    echo "Running, remote access still starting. Check again with: $NAME status"
+  fi
+}
+
+start() {
+  if is_running; then
+    report_status
+    return
+  fi
+  enable_remote_settings
+  tmux new-session -d -s "$SESSION" -c "$HOME" \
+    systemd-inhibit --what=idle:sleep --who="$SESSION" \
+    --why="Copilot remote session is running" "$(command -v copilot)"
+  echo "Started. Waiting for remote registration..."
+  for _ in $(seq 1 30); do
+    sleep 1
+    pane_contains 'Remote access enabled|another host is running' && break
+  done
+  report_status
+  echo "Closing the lid still suspends the laptop; leave it open."
+}
+
+case "${1:-}" in
+  "") start ;;
+  attach) exec tmux attach -t "$SESSION" ;;
+  status) report_status ;;
+  stop)
+    if is_running; then
+      tmux kill-session -t "$SESSION"
+      echo "Stopped."
+    else
+      echo "Not running."
+    fi
+    ;;
+  -h | --help) usage ;;
+  *)
+    usage >&2
+    exit 2
+    ;;
+esac

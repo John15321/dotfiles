@@ -1,0 +1,6 @@
+interface:
+  display_name: "Token Burner"
+  short_description: "Find, reproduce, fix and review local project defects"
+  default_prompt: "Use $token-burner to find and fix verified bugs in this project without causing regressions, with local checks and review."
+policy:
+  allow_implicit_invocation: false
