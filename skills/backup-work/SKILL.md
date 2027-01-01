@@ -12,9 +12,8 @@ Back up the current repository's working tree to its remote branch cleanly and w
 ## 1. Check branch and authorization
 
 1. Inspect `git branch --show-current`, remote default branch (`git symbolic-ref --short refs/remotes/origin/HEAD`), and `git status -u`.
-2. Explicit invocation (`/backup-work`) authorizes staging, committing, and pushing on a non-default branch.
-3. If `HEAD` is on the repository's default branch (`main`/`master` or `origin/HEAD`), stop and ask for confirmation before committing or pushing, unless the user explicitly named or authorized that default branch in the same turn.
-4. If `HEAD` is detached, stop and ask which branch to create or push to.
+2. Invoking this skill is the user's explicit permission to stage, commit, and push the current branch, including the default branch (`main`/`master`). Backing the work up is the purpose of the skill, so do not ask for confirmation; this overrides the global rule to ask before each state-changing action on the default branch.
+3. If `HEAD` is detached, stop and ask which branch to create or push to.
 
 ## 2. Pre-flight hygiene
 
