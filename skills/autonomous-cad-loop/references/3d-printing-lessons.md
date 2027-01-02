@@ -37,6 +37,7 @@ inspection, without changing black ABS, native shape payloads or print geometry.
 | Joiner bolt could project below the feet | Check the complete fastener/insert/head/desk stack |
 | A reversible lid edit changed saved grille geometry | Test dimensional expressions through save/recompute/revert |
 | Enlarged insert post met a neighbouring shape tangentially | Fix native contact/clearance geometry instead of repairing the mesh |
+| Tests and reviews passed a holder for a placeholder connector, a seat height taken from socket specs, and mounts for a board that did not exist | Record where every mating dimension came from, and gate full prints on those not confirmed on the real hardware |
 | Insert knurls intentionally overlapped plastic | Allow only the pocket's annular melt band; an off-axis insert must still fail |
 | Colours existed in metadata but the GUI stayed grey | Test the application viewer, not a serialization proxy |
 | Print-thickened feature drifted from CAD source | Derive thickening from live source geometry and assert exported mesh-to-CAD relative bounding-box alignment |

@@ -37,8 +37,10 @@ physical feedback still refers to an identifiable artifact.
 
 ## 2. Model without disrupting the desktop
 
-For dimensional work, prefer native FreeCAD features, parameters and reusable
-build/export helpers.
+Choose the modelling engine with the
+[toolchain reference](../3d-work/references/toolchain.md#choose-the-engine).
+In FreeCAD projects, prefer native features, parameters and reusable build/export
+helpers.
 Preserve measured sketches, hole centres and shapes. Apply corrections in the
 right coordinate frame and test the resulting global placement. Retain original
 cooler geometry and routing rather than bending a heat pipe to fit the enclosure.

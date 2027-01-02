@@ -12,6 +12,12 @@ physical consequence and smallest useful correction. Separate blocking defects
 from optional improvements and unknowns. Do not grant approval from screenshots
 alone or repeat the implementer's assertions without checking critical evidence.
 
+Check assumptions before geometry. List every interface that mates with real
+hardware, where its dimensions came from, and the evidence that the hardware
+exists. When the milestone is a full-part print, an interface not confirmed on
+the real hardware and missing from the physical gates is a blocking finding.
+Passing tests are not evidence for a dimension they assume.
+
 ## 3D-printing specialist
 
 Act as an FDM manufacturing reviewer. Check the actual oriented mesh, all XYZ
