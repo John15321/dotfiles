@@ -18,7 +18,8 @@ For functional parts, use this sequence:
 4. **Build:** create a parameterized source model with named dimensions, datums, and features.
 5. **Validate:** check dimensions, geometry, clearances, assembly states, and visual details.
 6. **Slice:** use the intended machine, process, and filament presets. Inspect the sliced toolpaths.
-7. **Hand off:** provide the editable source, requested CAD and print files, revision, assumptions, assembly notes, and outstanding checks.
+7. **Test cheaply:** when a fit is unproven, give the user a coupon or skeleton to print before the full part.
+8. **Hand off:** provide the editable source, requested CAD and print files, revision, assumptions, assembly notes, and outstanding checks.
 
 Skip checks that do not apply to a visual-only model. Do not skip fit, orientation, or toolpath checks for a functional part.
 
@@ -49,7 +50,7 @@ Read available models, drawings, photos, hardware, and previous measurements bef
 
 Track critical values as measured, specified, inferred, or provisional. Trust dimensions the user identifies as accurate. Do not scale a perspective photo as if it were an orthographic drawing. A known reference dimension helps establish scale, but perspective distortion can still make other features unreliable.
 
-Before printing a full part that mates with real hardware, measure every dimension the fit depends on, or print only a coupon. List each provisional interface and unanswered hardware question in the handoff's physical gates. Passing tests and reviews do not validate an assumed dimension, because they check the model against its own assumptions.
+Before printing a full part that mates with real hardware, measure every dimension the fit depends on, or print only a coupon. Mark provisional interfaces and unanswered hardware questions in the model data, and generate the handoff's physical gates from those marks so none is dropped by hand. Passing tests and reviews do not validate an assumed dimension, because they check the model against its own assumptions.
 
 For unmeasured hardware, request the dimensions that govern the interface: physical edge-to-edge sizes, hole centres, diameters, thicknesses, connector keep-outs, and protrusion heights. Use a printable measurement sheet when a diagram and coded callouts are clearer than chat questions.
 
@@ -63,7 +64,7 @@ A thread designation does not define a heat-set insert's knurled outside diamete
 
 For each mating interface, state the intended fit: clearance, transition, press, sliding, snap, or deliberate interference. Name the locating datums and assembly direction.
 
-Check the complete fastener stack: head and washer, clearance hole, insert engagement, blind-hole floor, screw-tip travel, tool access, and nearby component clearance. Keep purchased hardware as separate reference geometry so it cannot accidentally enter the printable mesh.
+Check the complete fastener stack: head and washer, clearance hole, insert engagement, blind-hole floor, screw-tip travel, tool access, and nearby component clearance.
 
 ## Mechanical design
 
@@ -71,21 +72,21 @@ Use these as design prompts. Their suitability depends on geometry, material, lo
 
 ### Loads and structure
 
-- Trace the load path before optimizing support use or appearance. FDM is anisotropic: inter-layer bonds are usually weaker than material within a layer. Where practical, orient the part so principal tensile and bending stresses lie within layer planes, then check bead direction and local geometry around loaded features.
+- Trace the load path before optimizing support use or appearance. FDM is anisotropic: inter-layer bonds are usually weaker than material within a layer. Where practical, orient the part so principal tensile and bending stresses lie within layer planes, then check bead direction and local geometry around loaded features. Do not pick an upright or angled orientation only to avoid supports if it puts layer seams across a bending arm: such arms snap in cold or impact use even when overhang checks pass.
 - Place ribs and gussets where they carry load. Tie thin walls and ribs into a perimeter or neighbouring structure. Avoid isolated slender fingers and long cantilevers in handling, clamping, or impact paths.
 - Use fillets and gradual section changes to reduce stress concentrations where they do not compromise mating datums or printability.
 - Check buckling and creep as well as immediate breakage. For sustained clamp or bending loads, spread bearing area and consider metal hardware or compression limiters.
 - Keep screw and clamp loads out of PCBs, thin covers, pipes, fins, and other delicate components. Use shoulders, washers, spacers, and hard stops to define the compression path.
-- A clean intersection check does not prove strength or thermal safety. Use calculations, material data, and physical tests when the failure consequence warrants them.
+- Use calculations, material data, and physical tests when the failure consequence warrants them.
 
 ### Location and assembly
 
 - Use datums to constrain parts predictably. A 3-2-1 scheme uses a primary plane, secondary edge or axis, and tertiary stop. A round pin plus a relieved or slotted pin can locate rotation without over-constraining shrinkage.
-- Use asymmetric pins, bosses, slots, or keys to prevent incorrect assembly orientation when misassembly matters.
+- Use asymmetric pins, bosses, slots, or keys to prevent incorrect assembly orientation when misassembly matters, even if the part is also labelled.
 - Check screwdriver approach, finger clearance, connector insertion, cable bend radius, assembly order, and removal access. A fastener that cannot be reached is not a usable fastener.
 - Design for service with accessible fasteners, replaceable wear parts, removable covers, and clear cable paths.
 - Limit screw lengths and head types where possible. Map fastener IDs to their physical locations.
-- Check moving assemblies at relevant end stops and intermediate poses. Calculate tolerance stacks where several mating features can accumulate variation.
+- Calculate tolerance stacks where several mating features can accumulate variation.
 
 ### Heat, airflow, and electronics
 
@@ -95,19 +96,17 @@ Keep plastic clear of hot surfaces based on the actual material and measured ope
 
 ## FDM design
 
-FDM design trades strength, accuracy, surface finish, support removal, bed adhesion, print time, and material use. Inspect the actual slice for the chosen nozzle, layer height, material, and presets. See the DfAM reference for specific geometry patterns and prototyping procedures.
+See the DfAM reference for specific geometry patterns and prototyping procedures.
 
 ### Orientation and support
 
-Choose orientation using load path, critical dimensions, visible surfaces, first-layer contact, and support access together. Prefer self-supporting slopes, chamfers, teardrops, or split geometry over support trapped in inaccessible cavities.
-
-Check bridge spans, unsupported starts, horizontal holes, and thin islands in the slicer. A watertight mesh can still contain geometry that cannot be printed as intended.
+Choose orientation using load path, critical dimensions, visible surfaces, first-layer contact, and support access together. Prefer self-supporting slopes, chamfers, teardrops, or split geometry over support trapped in inaccessible cavities. Fix avoidable unsupported geometry in CAD instead of telling the user to enable supports.
 
 ### Fits, holes, and walls
 
 - Do not assume a universal FDM clearance. It depends on the machine, calibration, filament, orientation, feature size, cooling, and slicer compensation. Make critical clearances parameters and validate them with coupons printed using the final settings.
 - Test actual screws, inserts, bearings, magnets, and mating parts. Printed holes may be undersized or non-circular. For precision, consider drilling/reaming or a post-machining allowance.
-- Match wall thickness to nozzle line width and perimeter count. Inspect thin features in the slice preview.
+- Match wall thickness to nozzle line width and perimeter count.
 - Check snap-fit strain, flexure length, root radius, layer direction, and material fatigue. Do not reuse generic snap-fit dimensions without testing the actual filament and orientation.
 - Add a bottom chamfer where elephant's foot would interfere with a mating edge. Preserve a flat first-layer footprint.
 
@@ -119,7 +118,7 @@ For large or warp-prone parts, account for chamber temperature, cooling, fan dir
 
 ### Multi-material and fine details
 
-Check that text, holes, inlays, and narrow gaps survive the selected nozzle and layer height. If a feature has no toolpath, it will not appear in the print.
+Check that text, holes, inlays, and narrow gaps survive the selected nozzle and layer height.
 
 Estimate colour changes, purge waste, print time, filament use, support, and post-processing before choosing a multicolour design. Rendered colour is not proof that the sliced layers cover the underlying material.
 
@@ -129,7 +128,7 @@ Consider the information a person will need when assembling or servicing the par
 
 Mark a hole's purpose (for example, `M3 INSERT` or `M3 THRU`), cable or airflow direction, part orientation, revision, and fastener location. Use one ID scheme across the part, CAD model, drawing, BOM, and assembly notes. Put markings on hidden faces when the exterior should stay clean.
 
-Check text and arrows against wall thickness, fit faces, seals, insert pockets, and the selected print resolution. Make labels parametric to the host face and confirm they survive geometry validation and produce a toolpath. Use a keyed interface as well as a label when incorrect assembly could cause damage. The DfAM reference has the detailed ID and text-placement conventions.
+Check text and arrows against wall thickness, fit faces, seals, insert pockets, and the selected print resolution. Make labels parametric to the host face and confirm they survive geometry validation and produce a toolpath. The DfAM reference has the detailed ID and text-placement conventions.
 
 ## Parametric modeling and iteration
 
@@ -137,8 +136,8 @@ Check text and arrows against wall thickness, fit faces, seals, insert pockets, 
 - Give parts, features, datums, holes, joints, and assembly states semantic names. Avoid relying on raw face and edge indices across topology edits.
 - Preserve source sketches, measured hole centres, reference geometry, and component coordinate systems. Test placements in the global frame after local changes.
 - Define output names in one manifest used by exporters, renderers, bundlers, and tests. Record units, coordinate frame, revision, tool versions, material, process, and measured-versus-estimated status.
-- Freeze a revision once it is printed or physically tested. Use commits and tags for history; keep compact renders, validation reports, and per-part changelogs as review artifacts.
-- Exclude helper geometry, sketches, scale figures, and purchased hardware from print exports.
+- Freeze a revision once it is printed or physically tested. Keep history in commits and tags, or in the project's existing revision folders. Keep compact renders, validation reports, and per-part changelogs as review artifacts.
+- Keep purchased hardware as separate reference geometry, and exclude it, helper geometry, sketches, and scale figures from print exports.
 
 ## Cheap physical iteration
 
@@ -148,7 +147,7 @@ Keep each test tied to the exact CAD revision and state what it validates. A cou
 
 ## Verification
 
-A check that did not run, timed out, or measured the wrong revision is not a pass. A screenshot demonstrates appearance, not dimensional correctness.
+A check that failed, timed out, was inconclusive, did not run, or measured the wrong revision is not a pass. Report it as blocked. A screenshot demonstrates appearance, not dimensional correctness.
 
 ### Geometry and dimensions
 
@@ -156,7 +155,7 @@ A check that did not run, timed out, or measured the wrong revision is not a pas
 - Check solid validity, closed shells, free edges, disconnected islands, self-intersections, reversed solids, and zero-thickness features where the engine exposes them.
 - Measure positive clearance where a gap is required. Zero overlap does not prove positive clearance.
 - Name intentional interference pairs and explain the fit. Do not blanket-exempt collisions.
-- Check moving assemblies at the relevant poses and end stops. State which poses or paths were not tested.
+- Check moving assemblies at end stops and intermediate poses. State which poses or paths were not tested.
 - Reopen exports and compare units, bounds, part count, orientation, and geometry against the source.
 
 ### Visual and reference checks
@@ -170,18 +169,17 @@ When FreeCAD appearance or visibility matters, reopen the saved document and ins
 ### Slicer and toolpath checks
 
 - Slice the final export with the intended machine, process, and filament presets.
-- Review every plate for orientation, bed exclusions, first-layer contact, brim fit, supports, unsupported starts, bridges, thin walls, small holes, and missing features.
+- Review every plate for orientation, bed exclusions, first-layer contact, brim fit, supports, unsupported starts, bridges, thin walls and islands, small or horizontal holes, and missing features. A watertight mesh can still be unprintable as oriented.
 - Inspect layer previews or generated G-code to confirm critical features have toolpaths. Look for unexplained gaps, trapped support, and flow demand above the nozzle/material capability.
 - Reopen the Bambu Studio 3MF and verify objects, per-object settings, plate layout, filament assignments, and slicing result.
 - Keep slicer output in a build directory. When packaging 3MFs programmatically, verify metadata and referenced thumbnails.
-- Prefer correcting avoidable unsupported geometry in CAD over adding a vague instruction to use supports.
 - Static G-code inspection is permitted for validation. Do not upload, start, pause, or control a physical print unless the user explicitly requests it.
 
 ### Evidence and physical gates
 
-Test critical validators against a deliberately defective example when practical. Report failed, timed-out, or inconclusive checks as blocked, not passed.
+Test critical validators against a deliberately defective example when practical.
 
-Separate CAD validation, slicer validation, and physical validation. State the revision, material assumptions, machine profile, poses, and tests covered. Do not infer strength, thermal safety, fatigue life, or long-term reliability from geometry checks alone.
+Separate CAD validation, slicer validation, and physical validation. Do not infer strength, thermal safety, fatigue life, or long-term reliability from geometry checks alone.
 
 ## Specialist review
 
@@ -201,7 +199,7 @@ For functional FDM designs, make the handoff usable in both FreeCAD and Bambu St
 - **Review:** fresh renders, dimensioned drawing, and concise assembly notes or a measurement worksheet where useful.
 - **Engineering record:** one manifest/BOM/ID table linking parts, fasteners, materials, revision, dimensions, and filenames, with validation results and outstanding physical gates.
 
-State the candidate revision, units, coordinate frame, assumptions, material, print orientation, files produced, checks passed, physical tests performed, and work remaining.
+State the candidate revision, units, coordinate frame, assumptions, material, machine profile, print orientation, files produced, checks passed, physical tests performed, and work remaining.
 
 Name the milestone when saying a design is ready. Readiness for a registration skeleton, an unpowered cold-fit, and supervised functional testing are different claims. CAD review is not certification for unattended operation.
 
