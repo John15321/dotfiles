@@ -179,6 +179,8 @@ When FreeCAD appearance or visibility matters, reopen the saved document and ins
 
 Test critical validators against a deliberately defective example when practical.
 
+Name the part each physical gate blocks, so the user knows what not to print yet. In a multi-plate project, put coupon plates before the full parts they check.
+
 Separate CAD validation, slicer validation, and physical validation. Do not infer strength, thermal safety, fatigue life, or long-term reliability from geometry checks alone.
 
 ## Specialist review
