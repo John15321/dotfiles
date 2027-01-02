@@ -209,6 +209,7 @@ Name the milestone when saying a design is ready. Readiness for a registration s
 
 ## Publishing and release hygiene
 
-- Use generic, descriptive public filenames (for example, `<part>.step`, `<part>.FCStd`, or `<part>_plate.3mf`). Avoid internal codenames, platform names, or printer-specific tags unless the artifact is genuinely hardware-specific.
+- Use generic, descriptive public filenames (for example, `<part>_4x_plate.3mf`, `<part>.step`, or `<part>.FCStd`). Avoid internal codenames, platform names, or printer-specific tags unless the artifact is genuinely hardware-specific.
 - When promoting a redesign, remove superseded generated files from the working tree. Remove old public releases or tags only when the user has authorized that cleanup.
 - Keep MakerWorld, Printables, and store copy user-focused: explain what the part solves, the core mechanical idea, and the critical print, usage, and safety constraints, such as print orientation and filament choice. Follow the platform limits and licensing guidance in [references/slicer-and-publishing.md](references/slicer-and-publishing.md).
+- Before publishing, run applicable deliverable checks: watertightness, print orientation and bounds, sliced 3MF integrity, OpenSCAD Customizer syntax, generated/download links, and image EXIF/GPS metadata.
