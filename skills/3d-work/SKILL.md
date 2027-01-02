@@ -1,6 +1,6 @@
 ---
 name: 3d-work
-description: "Front-door skill for mechanical CAD, parametric modeling, FDM design-for-additive-manufacturing, print validation, FreeCAD handoff, and Bambu Studio slicing. Selects an agent-native modeling tool, then checks geometry, assembly, and the actual sliced toolpaths."
+description: "Front-door skill for 3D modeling, mechanical and parametric CAD (build123d, CadQuery, FreeCAD, OpenSCAD), FDM 3D printing and design for additive manufacturing, print validation, Blender rendering, Bambu Studio slicing, visual evolution reports, and 3D-platform publishing (MakerWorld, Printables). Checks geometry, assembly, and the actual sliced toolpaths, and routes to autonomous-cad-loop for multi-specialist review loops."
 user-invocable: true
 ---
 
@@ -14,7 +14,7 @@ For functional parts, use this sequence:
 
 1. **Inspect:** read existing CAD, drawings, photos, hardware data, project conventions, and previous print evidence.
 2. **Specify:** record purpose, critical dimensions, interfaces, loads, environment, material, process, and acceptance checks. Separate measured facts from estimates.
-3. **Choose:** select the modeling engine based on required geometry and editability.
+3. **Choose:** select the modeling engine with the [toolchain reference](references/toolchain.md#choose-the-engine).
 4. **Build:** create a parameterized source model with named dimensions, datums, and features.
 5. **Validate:** check dimensions, geometry, clearances, assembly states, and visual details.
 6. **Slice:** use the intended machine, process, and filament presets. Inspect the sliced toolpaths.
@@ -33,10 +33,6 @@ Load linked material only when the task needs it:
 - Bambu Studio CLI, 3MF validation, OpenSCAD Customizer, and publishing: [references/slicer-and-publishing.md](references/slicer-and-publishing.md).
 - CAD source refactoring: [de-slop](../de-slop/SKILL.md).
 
-## CAD toolchain
-
-Prefer agent-native tools that can build, inspect, measure, validate, and export without repeated desktop-GUI interaction. For new dimensioned mechanical parts, use build123d by default; keep existing CadQuery and FreeCAD projects in their native authoring tools. Use the [toolchain reference](references/toolchain.md) for tool selection, units, runtime setup, and format boundaries.
-
 ## Engineering brief
 
 ### Purpose, loads, and environment
@@ -53,9 +49,11 @@ Read available models, drawings, photos, hardware, and previous measurements bef
 
 Track critical values as measured, specified, inferred, or provisional. Trust dimensions the user identifies as accurate. Do not scale a perspective photo as if it were an orthographic drawing. A known reference dimension helps establish scale, but perspective distortion can still make other features unreliable.
 
+Before printing a full part that mates with real hardware, measure every dimension the fit depends on, or print only a coupon. List each provisional interface and unanswered hardware question in the handoff's physical gates. Passing tests and reviews do not validate an assumed dimension, because they check the model against its own assumptions.
+
 For unmeasured hardware, request the dimensions that govern the interface: physical edge-to-edge sizes, hole centres, diameters, thicknesses, connector keep-outs, and protrusion heights. Use a printable measurement sheet when a diagram and coded callouts are clearer than chat questions.
 
-Record units, coordinate frames, source provenance, and measurement uncertainty. Do not present an inferred connector, PCB, or internal feature as an exact replica.
+Record units, coordinate frames, source provenance, and measurement uncertainty. Keep raw readings verbatim, separate from their interpretation, and record both contact points of each reading. Do not present an inferred connector, PCB, or internal feature as an exact replica.
 
 ### Hardware and interfaces
 
@@ -174,7 +172,7 @@ When FreeCAD appearance or visibility matters, reopen the saved document and ins
 - Slice the final export with the intended machine, process, and filament presets.
 - Review every plate for orientation, bed exclusions, first-layer contact, brim fit, supports, unsupported starts, bridges, thin walls, small holes, and missing features.
 - Inspect layer previews or generated G-code to confirm critical features have toolpaths. Look for unexplained gaps, trapped support, and flow demand above the nozzle/material capability.
-- Reopen the Bambu Studio 3MF and verify objects, per-object settings, plate layout, filament assignments, and slicing result. Distinguish a project 3MF from a geometry-only 3MF.
+- Reopen the Bambu Studio 3MF and verify objects, per-object settings, plate layout, filament assignments, and slicing result.
 - Keep slicer output in a build directory. When packaging 3MFs programmatically, verify metadata and referenced thumbnails.
 - Prefer correcting avoidable unsupported geometry in CAD over adding a vague instruction to use supports.
 - Static G-code inspection is permitted for validation. Do not upload, start, pause, or control a physical print unless the user explicitly requests it.
@@ -198,7 +196,7 @@ For functional FDM designs, make the handoff usable in both FreeCAD and Bambu St
 - **Editable source:** the original CAD project or build123d/CadQuery source with named parameters and build instructions.
 - **FreeCAD handoff:** provide an `.FCStd` document with a native feature tree when feasible. Otherwise provide STEP that opens in FreeCAD. A saved `.FCStd` containing an imported STEP is a review document, not a restored parametric history; label it accurately and verify it reopens.
 - **CAD interchange:** STEP for solid geometry.
-- **Bambu Studio handoff:** provide a 3MF project with the intended parts and plate layout. When slicing is in scope, apply the actual machine, process, and filament presets, inspect the toolpaths, and deliver the verified sliced project. If it has not been sliced, call it a geometry project, not a sliced project.
+- **Bambu Studio handoff:** provide a 3MF project with the intended parts and plate layout. When slicing is in scope, apply the actual machine, process, and filament presets, inspect the toolpaths, and deliver the verified sliced project. Label every 3MF as geometry-only (meshes without print settings), configured but unsliced (presets and plates, no toolpaths), or sliced.
 - **Mesh interchange:** STL when useful for downstream mesh tools or as an intermediate to the slicer.
 - **Review:** fresh renders, dimensioned drawing, and concise assembly notes or a measurement worksheet where useful.
 - **Engineering record:** one manifest/BOM/ID table linking parts, fasteners, materials, revision, dimensions, and filenames, with validation results and outstanding physical gates.
