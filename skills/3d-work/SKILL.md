@@ -46,13 +46,7 @@ Prefer tools that let the agent build, inspect, measure, validate, and export wi
 | **OpenSCAD** | Compact configurable constructive-solid-geometry models where a code-defined mesh is sufficient. | Use a B-rep CAD tool when analytic faces, stable mating references, or native feature history matter. |
 | **Blender** | Optional visualization or mesh work when the task calls for it. | Do not use it as the dimensional source of truth for mechanical CAD. |
 
-### Tool selection
-
-- For dimensioned functional parts, use build123d as the source model. Use AgentCAD when its CLI/MCP interface helps with execution and inspection.
-- For quick mesh-first concepts, use Sculta. If the concept becomes a precision mechanical part, author the canonical version in build123d or FreeCAD.
-- For an existing FreeCAD project, preserve its native model unless migration is required.
-- Use OpenSCAD for simple configurable geometry when it is the clearest option.
-- Use Bambu Studio with the target machine, process, and filament profiles for final print preparation. If CLI slicing is unavailable or inconclusive, inspect the project in the GUI and report that manual check.
+For functional mechanical parts, the default path is build123d source to STEP for CAD review and STL/3MF for Bambu Studio. Use Sculta for quick mesh-first concepts, preserve existing FreeCAD sources, and choose OpenSCAD when its simpler CSG model is sufficient.
 
 ### Toolchain rules
 
