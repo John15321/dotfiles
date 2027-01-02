@@ -100,7 +100,7 @@ Use these as design prompts. Their suitability depends on geometry, material, lo
 - Use fillets and gradual section changes to reduce stress concentrations where they do not compromise mating datums or printability.
 - Check buckling and creep as well as immediate breakage. For sustained clamp or bending loads, spread bearing area and consider metal hardware or compression limiters.
 - Keep screw and clamp loads out of PCBs, thin covers, pipes, fins, and other delicate components. Use shoulders, washers, spacers, and hard stops to define the compression path.
-- A clean intersection check does not prove strength, adequate clearance, or thermal safety. Use calculations, material data, and physical tests when the failure consequence warrants them.
+- A clean intersection check does not prove strength or thermal safety. Use calculations, material data, and physical tests when the failure consequence warrants them.
 
 ### Location and assembly
 
@@ -149,7 +149,7 @@ Estimate colour changes, purge waste, print time, filament use, support, and pos
 
 ## Self-documenting parts
 
-Consider the information a person will need when assembling or servicing the part. Printed labels, arrows, and IDs are cheap to add and can prevent repeated mistakes.
+Consider the information a person will need when assembling or servicing the part. Printed labels, arrows, and IDs often add little print cost and can prevent repeated mistakes.
 
 Mark a hole's purpose (for example, `M3 INSERT` or `M3 THRU`), cable or airflow direction, part orientation, revision, and fastener location. Use one ID scheme across the part, CAD model, drawing, BOM, and assembly notes. Put markings on hidden faces when the exterior should stay clean.
 
