@@ -215,12 +215,13 @@ Do not claim independent review when only one reviewer was available. For small 
 
 ## Deliverables
 
-For a functional design, provide the formats that serve distinct purposes:
+For functional FDM designs, make the handoff usable in both FreeCAD and Bambu Studio:
 
-- **Editable source:** the original CAD project or build123d source with named parameters and build instructions.
-- **FreeCAD:** a genuine `.FCStd` document when requested or useful. Create a native feature tree when editability matters; label an imported STEP review document accurately.
+- **Editable source:** the original CAD project or build123d/CadQuery source with named parameters and build instructions.
+- **FreeCAD handoff:** provide an `.FCStd` document with a native feature tree when feasible. Otherwise provide STEP that opens in FreeCAD. A saved `.FCStd` containing an imported STEP is a review document, not a restored parametric history; label it accurately and verify it reopens.
 - **CAD interchange:** STEP for solid geometry.
-- **Printing:** STL for mesh geometry, plus a verified Bambu Studio project/sliced 3MF when requested.
+- **Bambu Studio handoff:** provide a 3MF project with the intended parts and plate layout. When slicing is in scope, apply the actual machine, process, and filament presets, inspect the toolpaths, and deliver the verified sliced project. If it has not been sliced, call it a geometry project, not a sliced project.
+- **Mesh interchange:** STL when useful for downstream mesh tools or as an intermediate to the slicer.
 - **Review:** fresh renders, dimensioned drawing, and concise assembly notes or a measurement worksheet where useful.
 - **Engineering record:** one manifest/BOM/ID table linking parts, fasteners, materials, revision, dimensions, and filenames, with validation results and outstanding physical gates.
 
