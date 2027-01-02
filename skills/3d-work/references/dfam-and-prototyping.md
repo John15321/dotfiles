@@ -1,6 +1,6 @@
 # DfAM, self-documenting parts, and fast physical iteration
 
-Read this reference when designing functional FDM parts or enclosures, planning skeleton/coupon test prints, or requesting real-world measurements from the user.
+Read this reference when designing functional FDM parts or enclosures, placing large or warp-prone parts on the bed, planning skeleton/coupon test prints, or requesting real-world measurements from the user.
 
 ## Self-documenting prints
 
@@ -20,6 +20,19 @@ When missing physical measurements block CAD, generate a clean printable PDF wor
 - Include a color-coded diagram with short unique codes (`A1`, `L1`, `T1`) and zoomed detail insets for stepped or recessed features.
 - Provide a structured `Code | Element | What | From -> To | Value | Notes` table with already-known readings marked done so nothing is re-measured.
 - Instruct the user to measure **physical edges** (flat caliper jaws or laser faces), never invisible hole centers (compute `edge + D/2` in CAD), and include 1-2 redundant check dimensions (such as a diagonal or angled segment) to catch skew or transcription errors.
+
+## Warping and airflow during the print
+
+Plan this before the first large print in ABS, ASA, PC or nylon. Warping comes from uneven cooling: upper layers shrink and pull the corners up.
+
+- **Find the airflow:** check which side the printer's side fan, door and vents are on. Read the sliced G-code for the real fan commands, because start code can override the filament's fan setting. Example: the Bambu Lab P2S has its built-in side fan on the right (`fan_direction` in the machine profile), and its start code runs that fan at full speed for ABS even when the filament setting is 0%.
+- **Place the part for it:** list the bed position of each sharp, closed or tall-walled corner. Keep those far from the fan, door and bed edges, and choose the rotation that gives the most distance. Then check what now faces the fan, such as a long seam edge that must stay flat.
+- **Shape:** round sharp outside corners where the design allows, and avoid sudden thick sections near them.
+- **Adhesion and heat:** use a brim with no gap to the part, preheat the chamber, keep the door shut, and let the part cool on the plate before removing it. Check that the brim still fits after rotating the part.
+- **Diagnose from the failed part:** compare wall heights at the lifted corner and a good corner. A shorter lifted corner means it came up during printing. Equal heights mean it bent afterwards. Compare bed position, slicer settings and geometry with an earlier print that warped less.
+- **Save filament:** small coupons rarely reproduce warping of a large part. Combine the low-risk fixes, apply them to the next print that is needed anyway, and record what changed and what happened.
+
+Fan distance as the cause of one-corner warping is a hypothesis from one P2S enclosure, not yet confirmed by a reprint.
 
 ## Mechanical FDM DfAM patterns
 

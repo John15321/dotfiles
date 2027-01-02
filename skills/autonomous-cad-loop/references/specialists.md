@@ -26,7 +26,9 @@ before accepting an angled or upright orientation solely for zero-support DFM.
 Prefer removing avoidable unsupported geometry over vague slicer advice.
 
 Assess the chosen filament's shrinkage/warping implications without rescaling
-trusted hardware dimensions. Check assembly tolerances, accessible fastening,
+trusted hardware dimensions. Check where sharp corners sit relative to the side fan,
+door and bed edges, using the
+[warping checklist](../../3d-work/references/dfam-and-prototyping.md#warping-and-airflow-during-the-print). Check assembly tolerances, accessible fastening,
 insert-pocket entry and remaining material around/below inserts (keep post-insert
 walls `>= 1.5 mm`; in tight pockets, prefer a lower thick base plus printable
 compression sleeve over melting brass into a thin neck). Require actual insert

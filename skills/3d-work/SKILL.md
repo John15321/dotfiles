@@ -12,7 +12,7 @@ Single entry point for 3D modeling, CAD, 3D printing, rendering, and releasing p
 
 Load linked skills and references only when the task needs them:
 
-- Mechanical DfAM patterns, self-documenting parts, skeleton/coupon prototyping, or printable PDF measurement sheets: read [references/dfam-and-prototyping.md](references/dfam-and-prototyping.md).
+- Mechanical DfAM patterns, warping and bed placement relative to fans, self-documenting parts, skeleton/coupon prototyping, or printable PDF measurement sheets: read [references/dfam-and-prototyping.md](references/dfam-and-prototyping.md).
 - Git-tagged single-workspace versioning, interactive multi-revision HTML preview galleries, or multi-part CAD packaging: read [references/versioning-and-reports.md](references/versioning-and-reports.md).
 - Substantive multi-part assemblies, enclosures around measured hardware, or autonomous specialist review loops: follow [autonomous-cad-loop](../autonomous-cad-loop/SKILL.md) and its [specialist briefs](../autonomous-cad-loop/references/specialists.md).
 - Bambu Studio CLI slicing, MakerWorld `.3mf` validation, OpenSCAD Customizer syntax, or MakerWorld/Printables/GitHub publishing: read [references/slicer-and-publishing.md](references/slicer-and-publishing.md).
