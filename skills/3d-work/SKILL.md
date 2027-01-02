@@ -40,13 +40,13 @@ Prefer tools that let the agent build, inspect, measure, validate, and export wi
 |---|---|---|
 | **build123d** | Default source for dimensioned mechanical parts and assemblies. Python parameters and OpenCascade B-rep geometry support repeatable edits and STEP interchange. | A successful build does not prove the shape meets its requirements. Measure the resulting solids. |
 | **AgentCAD** | Optional CLI/MCP around build123d. Provides execution, structured results, previews, geometry metrics, validation, and diffs. | Keep the source scripts and CAD environment reproducible. |
+| **CadQuery** | Alternative Python B-rep authoring for existing projects or workflows already built around CadQuery. It uses OpenCascade and supports STEP export. | Keep one canonical authoring engine per project. Do not mix build123d and CadQuery models without a clear interchange boundary. |
 | **Sculta** | Fast headless concept modeling, mesh-first parts, boolean experiments, linting, inspection, previews, and dimensioned SVG drawings. | It is a polygon-mesh engine, not the canonical parametric B-rep source for precision design. STEP output may be faceted. Rebuild fit-critical geometry in build123d or FreeCAD. |
 | **FreeCAD** | Engineering review and native editable handoff. Use a meaningful feature tree when users need to edit design intent in FreeCAD. | Imported STL is mesh geometry. Imported STEP can preserve solid geometry but does not restore the original feature history. |
 | **Bambu Studio** | Final FDM slicing, presets, plate layout, supports, toolpath inspection, and printer-project 3MF handoff. | A geometry-only 3MF is not necessarily a configured or sliced Bambu Studio project. |
 | **OpenSCAD** | Compact configurable constructive-solid-geometry models where a code-defined mesh is sufficient. | Use a B-rep CAD tool when analytic faces, stable mating references, or native feature history matter. |
-| **Blender** | Optional visualization or mesh work when the task calls for it. | Do not use it as the dimensional source of truth for mechanical CAD. |
 
-For functional mechanical parts, the default path is build123d source to STEP for CAD review and STL/3MF for Bambu Studio. Use Sculta for quick mesh-first concepts, preserve existing FreeCAD sources, and choose OpenSCAD when its simpler CSG model is sufficient.
+For new dimensioned mechanical parts, prefer build123d as the source model, then export STEP for CAD review and STL/3MF for Bambu Studio. Keep existing CadQuery and FreeCAD projects in their native authoring tools. Use Sculta for quick mesh-first concepts and OpenSCAD when its simpler CSG model is sufficient.
 
 ### Toolchain rules
 
@@ -95,7 +95,7 @@ Use these as design prompts. Their suitability depends on geometry, material, lo
 
 ### Loads and structure
 
-- Trace the load path before optimizing support use or appearance. FDM layers are anisotropic. Orient continuous XY extrusion paths along the main tensile or bending load where practical.
+- Trace the load path before optimizing support use or appearance. FDM is anisotropic: inter-layer bonds are usually weaker than material within a layer. Where practical, orient the part so principal tensile and bending stresses lie within layer planes, then check bead direction and local geometry around loaded features.
 - Place ribs and gussets where they carry load. Tie thin walls and ribs into a perimeter or neighbouring structure. Avoid isolated slender fingers and long cantilevers in handling, clamping, or impact paths.
 - Use fillets and gradual section changes to reduce stress concentrations where they do not compromise mating datums or printability.
 - Check buckling and creep as well as immediate breakage. For sustained clamp or bending loads, spread bearing area and consider metal hardware or compression limiters.
